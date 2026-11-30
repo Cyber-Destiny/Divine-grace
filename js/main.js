@@ -473,6 +473,15 @@
     }
   }
 
+  // How wide to show the room. A fixed width bends the room on tall, narrow phone
+  // screens, so aim for about 100° from top to bottom whatever the screen shape.
+  function fitHfov() {
+    const r = tourStage.getBoundingClientRect();
+    if (!r.width || !r.height) return 100;
+    const deg = 2 * Math.atan(Math.tan((50 * Math.PI) / 180) * (r.width / r.height)) * (180 / Math.PI);
+    return Math.max(40, Math.min(100, Math.round(deg)));
+  }
+
   function sceneConfig(sc) {
     const partial = sc.haov < 360;
     return {
@@ -481,7 +490,7 @@
       haov: sc.haov, vaov: 180,
       minYaw: partial ? -sc.haov / 2 : -180,
       maxYaw: partial ? sc.haov / 2 : 180,
-      yaw: sc.yaw || 0, pitch: sc.pitch || 0, hfov: 100,
+      yaw: sc.yaw || 0, pitch: sc.pitch || 0, hfov: fitHfov(), minHfov: 35, maxHfov: 110,
       minPitch: sc.minPitch !== undefined ? sc.minPitch : -75,
       maxPitch: sc.maxPitch !== undefined ? sc.maxPitch : 75,
       hotSpots: (sc.hotspots || []).map((h) => ({
@@ -687,7 +696,7 @@
       }
       verifyRender();
     });
-    viewer.on("scenechange", (sid) => { currentScene = sid; updateTourUI(); });
+    viewer.on("scenechange", (sid) => { currentScene = sid; updateTourUI(); setTimeout(() => viewer && viewer.setHfov(fitHfov(), false), 0); });
     viewer.on("error", (msg) => toFlat(`viewer error: ${msg || "unknown"}`));
     viewer.on("mousedown", hideHint);
     viewer.on("touchstart", hideHint);
@@ -705,6 +714,15 @@
     const sc = sceneById(currentScene);
     openBooking(sc ? sc.room : null);
   });
+
+  // Re-fit the view when the stage changes shape: full screen, or turning the phone
+  let refitTimer = null;
+  const refit = () => {
+    clearTimeout(refitTimer);
+    refitTimer = setTimeout(() => { if (viewer) viewer.setHfov(fitHfov(), false); }, 250);
+  };
+  ["fullscreenchange", "webkitfullscreenchange"].forEach((ev) => document.addEventListener(ev, refit));
+  window.addEventListener("orientationchange", refit);
 
   // Toolbar
   const fsEnabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
