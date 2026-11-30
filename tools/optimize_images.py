@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from photo_fix import neutral_light, daylight, lift_faces  # noqa: E402
 
 MAP = {
-    # Standard suite
-    "standard-blue": "9d322e02",
+    # Standard suite ("standard-bright" is the newer, professionally lit photo)
+    "standard-bright": "5b11fb9d", "standard-blue": "9d322e02",
     "standard-bed-violet": "3a0de17e", "standard-blinds": "d6474aaa",
     "standard-desk": "d09b1a51", "wardrobe": "1a2e20f2",
     # Presidential suite bedroom

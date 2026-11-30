@@ -113,7 +113,7 @@
      ------------------------------------------------------------------ */
   const heroSets = [
     ["outside-front", "executive-1", "hall-wide", "pearl-blue", "studio-sapphire"],
-    ["outside-fountain", "suite-living", "dining-2", "standard-blue", "outside-sign"],
+    ["outside-fountain", "suite-living", "dining-2", "standard-bright", "outside-sign"],
     ["outside-rotunda", "studio-wide-ruby", "hall-stage", "lounge-violet", "standard-blinds"],
   ];
   $$(".hero-col").forEach((col, i) => {
@@ -415,8 +415,25 @@
   const conn = navigator.connection || {};
   const slowNet = !!conn.saveData || /2g|3g/.test(conn.effectiveType || "");
   const lowMem = !!navigator.deviceMemory && navigator.deviceMemory <= 2;
-  // Lighter 2048px pictures for slow data, low-memory phones and weaker graphics chips
-  const lite = () => { const g = webgl(); return !g || g.maxTex < 4096 || slowNet || lowMem; };
+  // iPhones and iPads (iPadOS reports itself as a Mac with a touch screen)
+  const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Lighter 2048px pictures for iPhones (Safari limits graphics memory per tab),
+  // slow data, low-memory phones and weaker graphics chips
+  const lite = () => { const g = webgl(); return !g || g.maxTex < 4096 || slowNet || lowMem || isIOS; };
+
+  // Add ?tourdebug to the address to see what the tour is doing (for testing on a phone)
+  const tourDebug = /[?&]tourdebug\b/.test(location.search);
+  const tlog = (msg) => {
+    if (!tourDebug) return;
+    let box = $("#tour-debug");
+    if (!box) {
+      box = document.createElement("pre");
+      box.id = "tour-debug";
+      box.className = "tour-debug";
+      tourStage.appendChild(box);
+    }
+    box.textContent += `${(performance.now() / 1000).toFixed(1)}s ${msg}\n`;
+  };
   const panoSrc = (sc, small) => `assets/tour/${sc.image}${small ? "-2k" : ""}.jpg`;
   let flatMode = false;
   window.__tourMode = null;
@@ -565,9 +582,9 @@
       driftPauseUntil = performance.now() + 1500;
     };
     const src = panoSrc(sc, true);
-    flatImg.onerror = () => { $("#tour-error").hidden = false; };
+    flatImg.onerror = () => { tlog(`flat picture failed to load: ${src}`); $("#tour-error").hidden = false; };
     if (flatImg.getAttribute("src") !== src) {
-      flatImg.onload = place;
+      flatImg.onload = () => { tlog(`flat view showing ${sc.id}`); place(); };
       flatImg.src = src;
     } else place();
     rotateBtn.setAttribute("aria-pressed", String(drift));
@@ -577,24 +594,58 @@
     hintTimer = setTimeout(hideHint, 7000);
   }
 
-  // Switch to the flat view if the 3D view fails or takes far too long
-  let loadTimer = null;
-  function toFlat() {
+  // Switch to the flat view if the 3D view fails, stalls, or loads but draws nothing
+  // (some iPhones and Android phones give a black screen without reporting an error)
+  let loadTimer = null, verifyTimer = null;
+  function toFlat(why) {
     clearTimeout(loadTimer);
+    clearTimeout(verifyTimer);
     if (flatMode) return;
+    tlog(`switching to flat view: ${typeof why === "string" ? why : "error"}`);
     setTimeout(() => {
       if (viewer) { try { viewer.destroy(); } catch (err) { /* already gone */ } viewer = null; window.__tourViewer = null; }
       showFlat();
     }, 0);
   }
-  const armLoadTimer = () => { clearTimeout(loadTimer); loadTimer = setTimeout(toFlat, 25000); };
+  const armLoadTimer = () => { clearTimeout(loadTimer); loadTimer = setTimeout(() => toFlat("took too long"), 25000); };
+
+  // Is there actually a room on the 3D canvas? Samples a tiny copy of it.
+  // true = drawn, false = blank, null = can't tell (then we leave it alone)
+  function renderedOK() {
+    const c = $("#tour-viewer canvas");
+    if (!c || !c.width || !c.height) return null;
+    try {
+      const t = document.createElement("canvas");
+      t.width = t.height = 24;
+      const x = t.getContext("2d");
+      x.drawImage(c, 0, 0, 24, 24);
+      const d = x.getImageData(0, 0, 24, 24).data;
+      let lit = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 150) lit++;
+      return lit > 20;
+    } catch (err) { return null; }
+  }
+  function verifyRender(attempt = 1) {
+    clearTimeout(verifyTimer);
+    verifyTimer = setTimeout(() => {
+      if (flatMode || !viewer) return;
+      const ok = renderedOK();
+      tlog(`render check ${attempt}: ${ok === null ? "can't tell" : ok ? "room visible" : "blank"}`);
+      if (ok === false) { if (attempt < 3) verifyRender(attempt + 1); else toFlat("3D view stayed blank"); }
+    }, attempt === 1 ? 800 : 1200);
+  }
+  window.__tourVerify = () => renderedOK();
 
   async function showScene(id) {
     if (id && sceneById(id)) currentScene = id;
     updateTourUI();
     $("#tour-poster").classList.add("is-hidden");
     $("#tour-error").hidden = true;
-    if (flatMode || !webgl()) { showFlat(); return; }
+    if (flatMode || !webgl()) {
+      if (!flatMode) { const g = webgl(); tlog(`${isIOS ? "iOS, " : ""}3D graphics: ${g ? "yes, max texture " + g.maxTex : "no"}`); }
+      showFlat();
+      return;
+    }
     if (viewer) {
       if (viewer.getScene() !== currentScene) { viewer.loadScene(currentScene); armLoadTimer(); }
       return;
@@ -621,13 +672,23 @@
         },
         scenes,
       });
-    } catch (err) { viewer = null; showFlat(); return; }
+    } catch (err) { viewer = null; tlog(`viewer failed to start: ${err && err.message}`); showFlat(); return; }
     window.__tourViewer = viewer;
     window.__tourMode = "3d";
+    { const g = webgl(); tlog(`${isIOS ? "iOS, " : ""}3D view, max texture ${g.maxTex}, ${lite() ? "2048px" : "full-size"} pictures`); }
     armLoadTimer();
-    viewer.on("load", () => clearTimeout(loadTimer));
+    viewer.on("load", () => {
+      clearTimeout(loadTimer);
+      tlog(`loaded ${viewer.getScene()}`);
+      const glCanvas = $("#tour-viewer canvas");
+      if (glCanvas && !glCanvas.dataset.watched) {
+        glCanvas.dataset.watched = "1";
+        glCanvas.addEventListener("webglcontextlost", () => toFlat("graphics memory ran out"));
+      }
+      verifyRender();
+    });
     viewer.on("scenechange", (sid) => { currentScene = sid; updateTourUI(); });
-    viewer.on("error", toFlat);
+    viewer.on("error", (msg) => toFlat(`viewer error: ${msg || "unknown"}`));
     viewer.on("mousedown", hideHint);
     viewer.on("touchstart", hideHint);
     clearTimeout(hintTimer);
