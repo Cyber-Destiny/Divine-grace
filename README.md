@@ -52,6 +52,13 @@ Upload the whole folder to any static host:
 - **GitHub Pages**: Settings → Pages → deploy from the main branch, root folder
 - **cPanel / shared hosting**: upload everything into `public_html`
 
+## How the 360° tour copes with different phones
+
+- Phones without 3D graphics get a swipeable panorama straight away.
+- iPhones, slow connections and low-memory phones get the lighter `-2k` pictures.
+- If the 3D view reports an error, takes over 25 seconds, loses its graphics memory, or loads but draws nothing (a black screen, seen on some iPhones), it switches itself to the swipeable panorama. To check this, `vendor/pannellum/pannellum.js` is patched to create its canvas with `preserveDrawingBuffer: true`.
+- Open `https://divinegracehotel.com/?tourdebug#tour` on a phone to see a log of what the tour did.
+
 ## Adding a room or outdoor view to the 360° tour
 
 1. Get a 2:1 panorama image: from a 360 camera or a phone's panorama/photo-sphere mode.

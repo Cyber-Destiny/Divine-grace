@@ -56,7 +56,7 @@ window.ROOMS = [
       "Shower cabin",
       "Key-card door and video intercom",
     ],
-    images: ["standard-blue", "standard-bed-violet", "standard-desk", "wardrobe", "bath-shower", "standard-blinds"],
+    images: ["standard-bright", "standard-bed-violet", "standard-desk", "wardrobe", "bath-shower", "standard-blinds"],
   },
   {
     id: "executive",
@@ -171,7 +171,7 @@ window.GALLERY = [
   { img: "pearl-blue", cat: "lounges", caption: "Pearl Lounge" },
   { img: "dining-2", cat: "dining", caption: "The restaurant" },
   { img: "outside-fountain", cat: "outside", caption: "The rotunda and fountain" },
-  { img: "standard-blue", cat: "suites", caption: "Standard Suite" },
+  { img: "standard-bright", cat: "suites", caption: "Standard Suite" },
   { img: "lounge-violet", cat: "lounges", caption: "Velvet Club" },
   { img: "hall-stage", cat: "events", caption: "The stage" },
   { img: "suite-living", cat: "suites", caption: "Presidential Suite living room" },
