@@ -11,9 +11,9 @@ The Vercel project `divine-grace` is connected to this repository, so every push
 - **Hero** with drifting photo columns and a quick booking bar
 - **Outside**: daytime photos of the compound, rotunda and fountain
 - **Suites**: Standard, Executive and Presidential. Each has a hover slideshow and a full photo viewer with amenities and price
-- **360° virtual tour**: drag (or move your phone) to look around the Standard Suite, its bathroom, the Executive Suite and the Presidential Suite bedroom, with a gold arrow to walk between rooms. Phones that can't show 3D (common on budget Android phones) get a swipeable panorama instead, and slow connections get lighter 2048px pictures
+- **360° virtual tour**: drag (or move your phone) to look around the Standard Suite and its bathroom, the Executive Suite, the Presidential Suite living room and bedroom, and the swimming pool, with a gold arrow to walk between rooms. Phones that can't show 3D (common on budget Android phones) get a swipeable panorama instead, and slow connections get lighter 2048px pictures
 - **Event Hall**, with an enquiry form for weddings, conferences and other events
-- **Restaurant**, **Velvet Club** and **Pearl Lounge**
+- **Restaurant**, **Swimming pool**, **Velvet Club** and **Pearl Lounge**
 - **Safety**: key-card locks, video intercom, CCTV, steel doors
 - **Our team** with its departments, a filterable **Gallery** with a lightbox, and **Contact**
 - Bookings, event enquiries and messages are sent to the hotel on **WhatsApp** (or by email), already filled in with dates, suite, guests and an estimated total. No backend is needed.
@@ -63,7 +63,8 @@ Upload the whole folder to any static host:
 
 1. Get a 2:1 panorama image: from a 360 camera or a phone's panorama/photo-sphere mode.
 2. Run `python3 tools/process_panorama.py path/to/panorama.jpg my-scene` (add `--partial` if the left and right edges don't join up). It writes `assets/tour/my-scene.jpg` and prints a `haov` value.
-3. Add a scene to `TOUR.scenes` in `js/config.js` with that image name and `haov`. Add `hotspots` with `go: "<scene id>"` to link doorways between scenes.
+3. Add a scene to `TOUR.scenes` in `js/config.js` with that image name and `haov`. Add `hotspots` with `go: "<scene id>"` to link doorways between scenes. For a stop that isn't a suite (pool, hall), leave out `room` and set `area` (the small label, e.g. "Outside") and `cta` (`"stay"` for Book a stay, `"event"` for Ask about the hall).
+4. To open a stop from elsewhere on the page, give a button `data-tour-scene="<scene id>"`.
 
 ## Adding or replacing photos
 

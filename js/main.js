@@ -112,9 +112,9 @@
      Hero: drifting photo columns
      ------------------------------------------------------------------ */
   const heroSets = [
-    ["outside-front", "executive-1", "hall-wide", "pearl-blue", "studio-sapphire"],
-    ["outside-fountain", "suite-living", "dining-2", "standard-bright", "outside-sign"],
-    ["outside-rotunda", "studio-wide-ruby", "hall-stage", "lounge-violet", "standard-blinds"],
+    ["outside-front", "presidential-bedroom-day", "hall-wide", "pearl-blue", "executive-day"],
+    ["outside-fountain", "presidential-living-day", "dining-2", "standard-bright", "pool-1"],
+    ["outside-rotunda", "pool-2", "hall-stage", "lounge-violet", "outside-sign"],
   ];
   $$(".hero-col").forEach((col, i) => {
     const imgs = [...heroSets[i], ...heroSets[i]]; // doubled for a seamless loop
@@ -442,10 +442,12 @@
     tourSec.hidden = true;
     $$('a[href="#tour"]').forEach((a) => (a.hidden = true));
   }
+  // Small label above a stop's name: the suite, or e.g. "Outside" for the pool
+  const sceneGroup = (sc) => (sc.room ? roomName(sc.room) : sc.area || "");
   $("#tour-list").innerHTML = tourScenes.map((sc) => `
     <button type="button" class="tour-item" data-scene="${sc.id}" aria-pressed="${sc.id === currentScene}">
       <img src="assets/tour/${sc.image}-thumb.jpg" alt="" width="96" height="64" loading="lazy">
-      <div><span>${roomName(sc.room)}</span><strong>${sc.title}</strong></div>
+      <div><span>${sceneGroup(sc)}</span><strong>${sc.title}</strong></div>
     </button>`).join("");
 
   function loadPannellum() {
@@ -504,8 +506,9 @@
   function updateTourUI() {
     const sc = sceneById(currentScene);
     if (!sc) return;
-    $("#tour-room").textContent = roomName(sc.room);
+    $("#tour-room").textContent = sceneGroup(sc);
     $("#tour-title").textContent = sc.title;
+    $("#tour-book-text").textContent = sc.room ? "Book this suite" : sc.cta === "event" ? "Ask about the hall" : "Book a stay";
     $("#tour-poster-img").src = `assets/tour/${sc.image}-thumb.jpg`;
     $$(".tour-item").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scene === currentScene)));
   }
@@ -572,7 +575,7 @@
     $("#tour-viewer").hidden = true;
     flat.hidden = false;
     flat.tabIndex = 0;
-    flat.setAttribute("aria-label", `${roomName(sc.room)}, ${sc.title}. Swipe or use the arrow keys to look around.`);
+    flat.setAttribute("aria-label", `${sceneGroup(sc)}, ${sc.title}. Swipe or use the arrow keys to look around.`);
     flatPan.querySelectorAll(".tour-hs").forEach((n) => n.remove());
     (sc.hotspots || []).filter((h) => h.go).forEach((h) => {
       const b = document.createElement("button");
@@ -712,8 +715,16 @@
   });
   $("#tour-book").addEventListener("click", () => {
     const sc = sceneById(currentScene);
-    openBooking(sc ? sc.room : null);
+    if (sc && sc.cta === "event") { const evBtn = $("[data-open-event]"); if (evBtn) evBtn.click(); return; }
+    openBooking(sc && sc.room ? sc.room : null);
   });
+
+  // Buttons elsewhere on the page that open a tour stop, e.g. the pool
+  $$("[data-tour-scene]").forEach((b) => b.addEventListener("click", () => {
+    if (!sceneById(b.dataset.tourScene)) return;
+    tourSec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    showScene(b.dataset.tourScene);
+  }));
 
   // Re-fit the view when the stage changes shape: full screen, or turning the phone
   let refitTimer = null;

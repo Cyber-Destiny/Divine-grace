@@ -17,8 +17,10 @@ MAP = {
     "standard-bed-violet": "3a0de17e", "standard-blinds": "d6474aaa",
     "standard-desk": "d09b1a51", "wardrobe": "1a2e20f2",
     # Presidential suite bedroom
+    "presidential-bedroom-day": "fe5e7bc1", "presidential-living-day": "06d49bb1",
     "executive-1": "3cab52f6", "executive-bed": "bd374e3d",
-    # Executive suite (bedroom + sitting area)
+    # Executive suite (bedroom + sitting area). "-day" photos are the newer, clearer ones
+    "executive-day": "8cd0d861",
     "studio-sapphire": "6314e6cb", "studio-wide-ruby": "b636e8f3", "studio-blue": "ba7e2d54",
     # Presidential suite living room
     "suite-living": "14972158", "suite-living-2": "fb674a29",
@@ -41,6 +43,8 @@ MAP = {
     # Team
     "team-1": "03a76500", "team-2": "a3c4393a",
     "team-ladies": "1dcdf073", "team-managers": "22a78a0d",
+    # Swimming pool (one upload holding two photos side by side)
+    "pool-1": "fa29a69c", "pool-2": "fa29a69c",
     # Outside, in daylight
     "outside-compound": "477b5c63", "outside-front": "de0d4962",
     "outside-rotunda": "4be79480", "outside-fountain": "1c9c2080",
@@ -62,6 +66,8 @@ FACES = {"team-1", "team-2", "team-ladies", "team-managers"}
 CROP = {
     "outside-compound": (300, 1300, 3000, 3000),    # cuts out a finger and the sun
     "outside-courtyard": (0, 1250, 3000, 3500),
+    "pool-1": (0, 0, 598, 896),
+    "pool-2": (602, 0, 1200, 896),
 }
 WIDTH = {"outside-compound": 1920, "outside-courtyard": 1440}
 
