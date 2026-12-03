@@ -76,7 +76,7 @@ window.ROOMS = [
       "Air-conditioning",
       "Key-card door and video intercom",
     ],
-    images: ["studio-sapphire", "studio-wide-ruby", "studio-blue", "bath-shower"],
+    images: ["executive-day", "bath-shower"],
   },
   {
     id: "presidential",
@@ -98,7 +98,7 @@ window.ROOMS = [
       "Colour-changing ceiling lights",
       "Key-card door and video intercom",
     ],
-    images: ["suite-living", "executive-1", "suite-living-door", "executive-bed", "suite-living-2", "suite-entrance", "bath-shower"],
+    images: ["presidential-living-day", "presidential-bedroom-day", "bath-shower"],
   },
 ];
 
@@ -106,6 +106,8 @@ window.ROOMS = [
    image    : file name in assets/tour (without .jpg). Make one with
               tools/process_panorama.py, which also prints the haov value.
    room     : suite id from ROOMS above, so "Book this suite" picks the right one
+   area/cta : for stops that aren't suites (pool, hall): the small label, and
+              "stay" (Book a stay) or "event" (Ask about the hall) for the button
    haov     : how far round the picture goes, in degrees (360 = all the way)
    yaw/pitch: where the view starts (yaw: left/right, pitch: up/down)
    hotspots : doorways: a gold arrow at yaw/pitch that walks to scene "go"
@@ -142,9 +144,21 @@ window.TOUR = {
       title: "Bedroom and lounge",
       room: "executive",
       image: "executive-suite",
-      haov: 244.8,
-      yaw: -15,
-      pitch: -6,
+      haov: 358,
+      yaw: 5,
+      pitch: -10,
+    },
+    {
+      id: "presidential-living",
+      title: "Living room",
+      room: "presidential",
+      image: "presidential-living",
+      haov: 358,
+      yaw: 20,
+      pitch: -10,
+      hotspots: [
+        { yaw: -104, pitch: -10, go: "presidential-bedroom", text: "Bedroom" },
+      ],
     },
     {
       id: "presidential-bedroom",
@@ -154,47 +168,57 @@ window.TOUR = {
       haov: 358,
       yaw: 4,
       pitch: -8,
+      hotspots: [
+        { yaw: 152, pitch: -8, go: "presidential-living", text: "Living room" },
+      ],
+    },
+    {
+      id: "pool",
+      title: "Swimming pool",
+      area: "Outside",          // label for stops that aren't suites
+      cta: "stay",              // "stay" opens the booking form, "event" the event enquiry
+      image: "pool",
+      haov: 358,
+      yaw: 0,
+      pitch: -14,
     },
   ],
 };
 
 /* ---- Gallery --------------------------------------------------------------
-   cat must be one of: outside, suites, events, dining, lounges, security
+   cat must be one of: outside, suites, pool, events, dining, lounges, security
    wide: true shows a landscape photo across two columns
    -------------------------------------------------------------------------- */
 window.GALLERY = [
   { img: "outside-compound", cat: "outside", caption: "The hotel and courtyard in Omu-Aran", wide: true },
-  { img: "executive-1", cat: "suites", caption: "Presidential Suite bedroom" },
+  { img: "presidential-bedroom-day", cat: "suites", caption: "Presidential Suite bedroom" },
   { img: "hall-wide", cat: "events", caption: "The event hall" },
   { img: "outside-front", cat: "outside", caption: "The rotunda from the road" },
-  { img: "studio-sapphire", cat: "suites", caption: "Executive Suite" },
+  { img: "executive-day", cat: "suites", caption: "Executive Suite" },
+  { img: "pool-1", cat: "pool", caption: "The swimming pool" },
   { img: "pearl-blue", cat: "lounges", caption: "Pearl Lounge" },
   { img: "dining-2", cat: "dining", caption: "The restaurant" },
   { img: "outside-fountain", cat: "outside", caption: "The rotunda and fountain" },
   { img: "standard-bright", cat: "suites", caption: "Standard Suite" },
   { img: "lounge-violet", cat: "lounges", caption: "Velvet Club" },
   { img: "hall-stage", cat: "events", caption: "The stage" },
-  { img: "suite-living", cat: "suites", caption: "Presidential Suite living room" },
+  { img: "presidential-living-day", cat: "suites", caption: "Presidential Suite living room" },
   { img: "outside-courtyard", cat: "outside", caption: "The courtyard fountain", wide: true },
   { img: "outside-rotunda", cat: "outside", caption: "Main entrance" },
   { img: "sec-card", cat: "security", caption: "Key-card lock" },
-  { img: "studio-wide-ruby", cat: "suites", caption: "Executive Suite sitting area" },
+  { img: "pool-2", cat: "pool", caption: "Pool deck and ladders" },
   { img: "dining-1", cat: "dining", caption: "Restaurant tables and drinks chiller" },
   { img: "hall-side", cat: "events", caption: "Hall and upper gallery" },
   { img: "outside-side", cat: "outside", caption: "The suites block and front gate" },
-  { img: "executive-bed", cat: "suites", caption: "Presidential Suite bed" },
   { img: "pearl-violet", cat: "lounges", caption: "Pearl Lounge seating" },
   { img: "door-301", cat: "security", caption: "Steel door to Room 301" },
-  { img: "suite-living-door", cat: "suites", caption: "Presidential Suite, door to the bedroom" },
   { img: "outside-sign", cat: "outside", caption: "Divine's Grace Hotel & Suites" },
   { img: "hall-gallery-view", cat: "events", caption: "View from the upper gallery" },
   { img: "standard-bed-violet", cat: "suites", caption: "Standard Suite bed" },
   { img: "lounge-blue", cat: "lounges", caption: "Velvet Club booths" },
   { img: "sec-intercom", cat: "security", caption: "Video intercom inside a suite" },
   { img: "bath-shower", cat: "suites", caption: "Shower cabin" },
-  { img: "studio-blue", cat: "suites", caption: "Executive Suite bed and sofas" },
   { img: "hall-wide-2", cat: "events", caption: "Lighting rig and marble floor" },
-  { img: "suite-entrance", cat: "suites", caption: "Presidential Suite living room" },
   { img: "sec-cctv", cat: "security", caption: "CCTV camera" },
   { img: "standard-desk", cat: "suites", caption: "Standard Suite desk and TV" },
 ];
