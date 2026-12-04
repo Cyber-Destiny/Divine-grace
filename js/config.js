@@ -166,10 +166,10 @@ window.TOUR = {
       room: "presidential",
       image: "presidential-bedroom",
       haov: 358,
-      yaw: 4,
+      yaw: 0,
       pitch: -8,
       hotspots: [
-        { yaw: 152, pitch: -8, go: "presidential-living", text: "Living room" },
+        { yaw: 162, pitch: -5, go: "presidential-living", text: "Living room" },
       ],
     },
     {
@@ -181,6 +181,16 @@ window.TOUR = {
       haov: 358,
       yaw: 0,
       pitch: -14,
+    },
+    {
+      id: "event-hall",
+      title: "Event Hall",
+      area: "Weddings & events",
+      cta: "event",
+      image: "event-hall",
+      haov: 358,
+      yaw: 0,
+      pitch: -2,
     },
   ],
 };

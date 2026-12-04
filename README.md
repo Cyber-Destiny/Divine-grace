@@ -11,7 +11,7 @@ The Vercel project `divine-grace` is connected to this repository, so every push
 - **Hero** with drifting photo columns and a quick booking bar
 - **Outside**: daytime photos of the compound, rotunda and fountain
 - **Suites**: Standard, Executive and Presidential. Each has a hover slideshow and a full photo viewer with amenities and price
-- **360° virtual tour**: drag (or move your phone) to look around the Standard Suite and its bathroom, the Executive Suite, the Presidential Suite living room and bedroom, and the swimming pool, with a gold arrow to walk between rooms. Phones that can't show 3D (common on budget Android phones) get a swipeable panorama instead, and slow connections get lighter 2048px pictures
+- **360° virtual tour**: drag (or move your phone) to look around the Standard Suite and its bathroom, the Executive Suite, the Presidential Suite living room and bedroom, the swimming pool and the event hall, with a gold arrow to walk between rooms. Phones that can't show 3D (common on budget Android phones) get a swipeable panorama instead, and slow connections get lighter 2048px pictures
 - **Event Hall**, with an enquiry form for weddings, conferences and other events
 - **Restaurant**, **Swimming pool**, **Velvet Club** and **Pearl Lounge**
 - **Safety**: key-card locks, video intercom, CCTV, steel doors
