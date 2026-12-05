@@ -13,7 +13,7 @@ window.HOTEL = {
   phoneDisplay: "+234 803 815 7339",
   phone: "+2348038157339",          // used for tap-to-call
   whatsapp: "2348038157339",        // country code + number, digits only, no "+" or spaces
-  address: "Ifeoluwa GRA Phase 2, beside Adekunle Babatunde Street, Abuja–Kaba Expressway, Omu-Aran, Kwara State",
+  address: "Beside Yetkuns filling station, Omu-Aran 900228, Kwara State",
   mapQuery: "Divine Grace Hotel and Suites - Omu-Aran",   // the Google listing name, so the map finds this hotel and not the Ibadan one
   googleListing: "https://www.google.com/search?kgmid=/g/11_0k4b53y",   // "See our reviews on Google" link; "" hides it
 
