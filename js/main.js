@@ -21,9 +21,7 @@
      Contact details from config
      ------------------------------------------------------------------ */
   const waLink = (text) => `https://wa.me/${H.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
-  const mailLink = (subject, body) =>
-    `mailto:${H.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  // Open a WhatsApp link in a new tab, or an email in the visitor's mail app
+  // Open a link, optionally in a new tab
   const openUrl = (url, newTab) => {
     const a = document.createElement("a");
     a.href = url;
@@ -44,7 +42,6 @@
     const t = el.dataset.link;
     if (t === "tel") el.href = `tel:${H.phone}`;
     if (t === "wa") el.href = waLink(`Hello ${H.fullName}, I'd like to make an enquiry.`);
-    if (t === "mail") el.href = `mailto:${H.email}`;
     if (t === "map") el.href = mapLink();
     if (t === "google") el.href = H.googleListing || "#contact";
   });
@@ -334,9 +331,6 @@
     e.preventDefault();
     if (bookingValid()) openUrl(waLink(bookingMessage()), true);
   });
-  $("[data-send-email]", bkForm).addEventListener("click", () => {
-    if (bookingValid()) openUrl(mailLink(`Booking request: ${bkForm.elements.name.value.trim()}`, bookingMessage()));
-  });
 
   /* ------------------------------------------------------------------
      Event enquiry
@@ -364,7 +358,6 @@
     showError(evForm, ""); return true;
   };
   evForm.addEventListener("submit", (e) => { e.preventDefault(); if (eventValid()) openUrl(waLink(eventMessage()), true); });
-  $("[data-send-email]", evForm).addEventListener("click", () => { if (eventValid()) openUrl(mailLink(`Event enquiry: ${evForm.elements.type.value}`, eventMessage())); });
 
   /* ------------------------------------------------------------------
      Contact form
@@ -380,7 +373,6 @@
     return ok;
   };
   cf.addEventListener("submit", (e) => { e.preventDefault(); if (contactValid()) openUrl(waLink(contactMessage()), true); });
-  $("[data-send-email]", cf).addEventListener("click", () => { if (contactValid()) openUrl(mailLink(`Enquiry: ${cf.elements.topic.value}`, contactMessage())); });
   $$("input, textarea", document).forEach((el) => el.addEventListener("input", () => el.classList.remove("is-invalid")));
 
   /* ------------------------------------------------------------------

@@ -16,7 +16,7 @@ The Vercel project `divine-grace` is connected to this repository, so every push
 - **Restaurant**, **Swimming pool**, **Velvet Club** and **Pearl Lounge**
 - **Safety**: key-card locks, video intercom, CCTV, steel doors
 - **Our team** with its departments, a filterable **Gallery** with a lightbox, and **Contact**
-- Bookings, event enquiries and messages are sent to the hotel on **WhatsApp** (or by email), already filled in with dates, suite, guests and an estimated total. No backend is needed.
+- Bookings, event enquiries and messages are sent to the hotel on **WhatsApp**, already filled in with dates, suite, guests and an estimated total. No backend is needed.
 
 ## Edit the hotel's details
 
@@ -26,7 +26,7 @@ Everything you'll want to change is in **`js/config.js`**:
 | --- | --- |
 | `phoneDisplay`, `phone` | Reception number shown on the site and used for tap-to-call |
 | `whatsapp` | WhatsApp number in international format, digits only (e.g. `2348031234567`) |
-| `email`, `address` | Contact details |
+| `address` | The hotel's address |
 | `mapQuery` | What Google Maps searches for; shows a live map and a "Get directions" button. Keep it as the Google listing name, "Divine Grace Hotel and Suites - Omu-Aran", so it doesn't find the Ibadan hotel |
 | `googleListing` | Link to the Google listing, shown as "See our reviews on Google" |
 | `restaurantHours` | Restaurant opening hours, e.g. `"7:00 AM – 10:00 PM daily"`. The line stays hidden while empty |
@@ -34,8 +34,6 @@ Everything you'll want to change is in **`js/config.js`**:
 | `ROOMS[].price` | Nightly rate for each suite |
 | `ROOMS[]` | Suite names, descriptions, amenities and which photos to show |
 | `GALLERY` | Photos and captions in the gallery |
-
-> The phone, WhatsApp and email are still **placeholders**. Replace them so bookings reach the hotel.
 
 ## Preview locally
 
