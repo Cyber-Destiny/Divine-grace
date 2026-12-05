@@ -36,7 +36,7 @@ def main():
     d = ImageDraw.Draw(og)
     serif = font("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", 66)
     sans = font("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
-    d.text((64, 196), "Divine Grace", font=serif, fill=(31, 29, 36))
+    d.text((64, 196), "Divine's Grace", font=serif, fill=(31, 29, 36))
     d.text((64, 282), "Lodging · Dining · Events", font=sans, fill=(143, 109, 47))
     d.line((64, 342, 204, 342), fill=(180, 143, 76), width=2)
     d.text((64, 362), "Omu-Aran, Kwara State", font=sans, fill=(80, 76, 90))

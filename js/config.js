@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIVINE GRACE HOTEL: SITE SETTINGS
+   DIVINE'S GRACE HOTEL: SITE SETTINGS
    Change the hotel's details, prices and suite information here.
    The whole website reads from this file.
    ========================================================================== */
 
 window.HOTEL = {
-  name: "Divine Grace",
-  fullName: "Divine Grace Hotel and Suites",   // as on the Google listing (there is another one in Ibadan)
+  name: "Divine's Grace",
+  fullName: "Divine's Grace Hotel and Suites",   // as on the Google listing (there is another one in Ibadan)
   tagline: "Lodging · Dining · Events",
 
   /* ---- Contact details (PLACEHOLDERS: replace with the real ones) ---- */

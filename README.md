@@ -1,4 +1,4 @@
-# Divine Grace (Lodging · Dining · Events): website
+# Divine's Grace (Lodging · Dining · Events): website
 
 A fast, static hotel website (plain HTML, CSS and JavaScript, no build step) built around the hotel's own photos.
 
