@@ -9,11 +9,10 @@ window.HOTEL = {
   fullName: "Divine's Grace Hotel and Suites",   // as on the Google listing (there is another one in Ibadan)
   tagline: "Lodging · Dining · Events",
 
-  /* ---- Contact details (PLACEHOLDERS: replace with the real ones) ---- */
-  phoneDisplay: "+234 800 000 0000",
-  phone: "+2348000000000",          // used for tap-to-call
-  whatsapp: "2348000000000",        // country code + number, digits only, no "+" or spaces
-  email: "info@divinegracehotel.com",
+  /* ---- Contact details ---- */
+  phoneDisplay: "+234 803 815 7339",
+  phone: "+2348038157339",          // used for tap-to-call
+  whatsapp: "2348038157339",        // country code + number, digits only, no "+" or spaces
   address: "Ifeoluwa GRA Phase 2, beside Adekunle Babatunde Street, Abuja–Kaba Expressway, Omu-Aran, Kwara State",
   mapQuery: "Divine Grace Hotel and Suites - Omu-Aran",   // the Google listing name, so the map finds this hotel and not the Ibadan one
   googleListing: "https://www.google.com/search?kgmid=/g/11_0k4b53y",   // "See our reviews on Google" link; "" hides it
