@@ -75,3 +75,7 @@ python3 tools/optimize_images.py path/to/originals
 This writes a full-size and a thumbnail WebP version of each photo into `assets/img/`. Add a slug to `NEUTRAL` to correct blue/purple LED light to white, to `DAYLIGHT` for outdoor shots against the sun, or to `FACES` to brighten faces in group photos (see `tools/photo_fix.py`). Pass slugs after the folder to redo only those photos.
 
 The share image (`assets/og-image.jpg`) is built from the outside photo with `python3 tools/make_og_image.py`.
+
+---
+
+Built by **Destiny Ajibade** · [github.com/Cyber-Destiny](https://github.com/Cyber-Destiny)
